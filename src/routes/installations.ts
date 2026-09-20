@@ -34,4 +34,17 @@ export async function installationRoutes(app: FastifyInstance) {
       return reply.send({ installation });
     },
   );
+
+  // delete route
+  app.delete<{ Querystring: { clerkUserId: string } }>("/api/installations", async (request, reply) => {
+  const { clerkUserId } = request.query;
+
+  if (!clerkUserId) {
+    return reply.status(400).send({ error: "Missing clerkUserId" });
+  }
+
+  await prisma.installation.delete({ where: { clerkUserId } }).catch(() => null);
+
+  return reply.send({ success: true });
+});
 }

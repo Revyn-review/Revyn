@@ -4,6 +4,7 @@ import cors from "@fastify/cors";
 import { webhookRoutes } from "./routes/webhook.js";
 import { installationRoutes } from "./routes/installations.js";
 import { reviewRoutes } from "./routes/reviews.js";
+import { repoRoutes } from "./routes/repos.js";
 
 const app = Fastify({ logger: true });
 
@@ -31,6 +32,7 @@ app.get("/health", async () => ({ status: "ok" }));
 app.register(webhookRoutes);
 app.register(installationRoutes);
 app.register(reviewRoutes);
+app.register(repoRoutes);
 
 app.listen(
   {
