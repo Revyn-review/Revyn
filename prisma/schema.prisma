@@ -28,5 +28,6 @@ model Review {
   headSha      String
   summary      String   @db.Text
   issuesFound  Int
+  details      Json?    // full per-file breakdown: [{ filename, summary, issues: [...] }]
   createdAt    DateTime @default(now())
 }

@@ -28,4 +28,19 @@ export async function reviewRoutes(app: FastifyInstance) {
       return reply.send({ reviews: installation.reviews });
     },
   );
+
+  app.get<{ Params: { id: string } }>(
+    "/api/reviews/:id",
+    async (request, reply) => {
+      const { id } = request.params;
+
+      const review = await prisma.review.findUnique({ where: { id } });
+
+      if (!review) {
+        return reply.status(404).send({ error: "Review not found" });
+      }
+
+      return reply.send({ review });
+    },
+  );
 }
