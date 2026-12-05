@@ -60,9 +60,13 @@ export async function webhookRoutes(app: FastifyInstance) {
           headSha: pull_request.head.sha,
         },
         {
-          jobId: `pr-${repository.full_name}-${number}`, // same PR = same job slot
+          // One job per commit. A new push can no longer be dropped because an older job exists.
+          jobId: `pr-${repository.full_name}-${number}-${pull_request.head.sha}`,
+          delay: 10_000, // coalesce rapid pushes; older jobs bail out as superseded
+          attempts: 3,
+          backoff: { type: "exponential", delay: 15_000 },
           removeOnComplete: true,
-          removeOnFail: 50, // keep last 50 failures for debugging, discard older
+          removeOnFail: 500,
         },
       );
 

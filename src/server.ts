@@ -1,3 +1,4 @@
+import "dotenv/config";
 import Fastify from "fastify";
 import { config } from "./config.js";
 import cors from "@fastify/cors";
@@ -5,6 +6,7 @@ import { webhookRoutes } from "./routes/webhook.js";
 import { installationRoutes } from "./routes/installations.js";
 import { reviewRoutes } from "./routes/reviews.js";
 import { repoRoutes } from "./routes/repos.js";
+import { apiRoutes } from "./routes/api.js";
 
 const app = Fastify({ logger: true });
 
@@ -24,15 +26,16 @@ app.addContentTypeParser(
     } catch (err) {
       done(err as Error, undefined);
     }
-  }
+  },
 );
 
 app.get("/health", async () => ({ status: "ok" }));
 
 app.register(webhookRoutes);
-app.register(installationRoutes);
-app.register(reviewRoutes);
-app.register(repoRoutes);
+// app.register(installationRoutes);
+// app.register(reviewRoutes);
+// app.register(repoRoutes);
+app.register(apiRoutes);
 
 app.listen(
   {
@@ -46,5 +49,5 @@ app.listen(
     }
 
     app.log.info(`Revyn server listening at ${address}`);
-  }
+  },
 );

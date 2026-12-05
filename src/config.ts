@@ -11,6 +11,8 @@ export const config = {
     appId: process.env.GITHUB_APP_ID ?? "",
     privateKey: process.env.GITHUB_APP_PRIVATE_KEY?.replace(/\\n/g, "\n") ?? "",
     webhookSecret: process.env.GITHUB_WEBHOOK_SECRET ?? "",
+    clientId: process.env.GITHUB_CLIENT_ID ?? "",
+    clientSecret: process.env.GITHUB_CLIENT_SECRET ?? "",
   },
   groq: {
     apiKey: process.env.GROQ_API_KEY ?? "",
