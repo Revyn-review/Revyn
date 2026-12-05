@@ -32,9 +32,9 @@ app.addContentTypeParser(
 app.get("/health", async () => ({ status: "ok" }));
 
 app.register(webhookRoutes);
-// app.register(installationRoutes);
-// app.register(reviewRoutes);
-// app.register(repoRoutes);
+app.register(installationRoutes);
+app.register(reviewRoutes);
+app.register(repoRoutes);
 app.register(apiRoutes);
 
 app.listen(
